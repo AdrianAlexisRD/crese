@@ -7,7 +7,24 @@ import { Feather } from "@expo/vector-icons";
 import { useAppStore } from "../../store/useAppStore";
 import { Category } from "../../types";
 
-const ICONS = ["🍔","🚌","💊","🎮","👕","🏠","📚","💸","💼","💻","📈","💰","🛒","🎵","✈️","🏋️","🎁","📱","⚡","🌮","☕","🎓","🚗","💅"];
+const ICONS = [
+  // Comida & bebida
+  "🍔","🌮","☕","🍕","🍜","🥗","🍷","🧃","🍰","🥩",
+  // Transporte & viajes
+  "🚌","🚗","✈️","🚕","🚲","⛽","🛳️","🚂",
+  // Salud & bienestar
+  "💊","🏋️","🧘","🏥","💆","🦷",
+  // Hogar & servicios
+  "🏠","⚡","💧","🔧","📦","🛋️",
+  // Entretenimiento & ocio
+  "🎮","🎵","🎬","📚","🎭","🎲","🏖️",
+  // Ropa & personal
+  "👕","💅","👟","👜","💇",
+  // Finanzas & trabajo
+  "💸","💼","💻","📈","💰","🏦","📊","🤝",
+  // Educación & misc
+  "🎓","📱","🎁","🛒","🌱","🐾","🏡","⚽","🎨","🔑",
+];
 const COLORS = ["#FF6B6B","#4ECDC4","#45B7D1","#96CEB4","#FFEAA7","#DDA0DD","#98D8C8","#F0A500","#2ECC71","#3498DB","#9B59B6","#E74C3C","#1ABC9C","#FE7F2D","#FF8C94","#A29BFE"];
 
 export default function SettingsScreen() {
