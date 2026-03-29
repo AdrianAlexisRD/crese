@@ -12,13 +12,18 @@
       "backgroundColor": "#F7F8F0"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.crece",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/Logo-1.png",
         "backgroundColor": "#F7F8F0"
-      }
+      },
+      "package": "com.alexls.crese"
     },
     "web": {
       "favicon": "./assets/favicon.png"
