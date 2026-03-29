@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "crece$",
+    "slug": "crese",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/Logo-1.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F8F0"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/Logo-1.png",
+        "backgroundColor": "#F7F8F0"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-sqlite"
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "07d8e37a-ec9b-4ba9-a720-006e16d63b4c"
+      }
+    }
+  }
+}
