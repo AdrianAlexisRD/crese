@@ -13,6 +13,10 @@ interface AppState {
   addTransaction: (
     data: Omit<Transaction, "id" | "created_at" | "category_name" | "category_icon" | "category_color">
   ) => Promise<void>;
+  updateTransaction: (
+    id: number,
+    data: Omit<Transaction, "id" | "created_at" | "category_name" | "category_icon" | "category_color">
+  ) => Promise<void>;
   deleteTransaction: (id: number) => Promise<void>;
   addCategory: (data: Omit<Category, "id">) => Promise<void>;
   deleteCategory: (id: number) => Promise<void>;
@@ -45,6 +49,11 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   addTransaction: async (data) => {
     await DB.addTransaction(data);
+    await get().loadAll();
+  },
+
+  updateTransaction: async (id, data) => {
+    await DB.updateTransaction(id, data);
     await get().loadAll();
   },
 

@@ -37,17 +37,13 @@ export default function RootLayout() {
         {/* Pantalla principal de Tabs */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
 
-        {/* Modal de Transacción con estilo Apple/FinTech */}
         <Stack.Screen
           name="add-transaction"
           options={{
             title: "Nueva Transacción",
-            presentation: "modal", // Mantiene el gesto de deslizar hacia abajo en iOS
+            presentation: "modal",
             headerTitleAlign: "center",
-            headerLeft: () => null, // Opcional: si quieres un diseño más limpio sin botón de cerrar texto
-            headerStyle: { 
-              backgroundColor: "#FFFFFF",
-            },
+            headerStyle: { backgroundColor: "#FFFFFF" },
           }}
         />
       </Stack>

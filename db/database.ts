@@ -129,6 +129,28 @@ export async function addTransaction(
   return result.lastInsertRowId;
 }
 
+export async function updateTransaction(
+  id: number,
+  data: Omit<Transaction, "id" | "created_at" | "category_name" | "category_icon" | "category_color">
+): Promise<void> {
+  const database = await getDatabase();
+  await database.runAsync(
+    "UPDATE transactions SET type = ?, amount = ?, category_id = ?, note = ?, date = ? WHERE id = ?",
+    [data.type, data.amount, data.category_id, data.note ?? "", data.date, id]
+  );
+}
+
+export async function getTransactionById(id: number): Promise<Transaction | null> {
+  const database = await getDatabase();
+  return database.getFirstAsync<Transaction>(
+    `SELECT t.*, c.name as category_name, c.icon as category_icon, c.color as category_color
+     FROM transactions t
+     LEFT JOIN categories c ON t.category_id = c.id
+     WHERE t.id = ?`,
+    [id]
+  );
+}
+
 export async function deleteTransaction(id: number): Promise<void> {
   const database = await getDatabase();
   await database.runAsync("DELETE FROM transactions WHERE id = ?", [id]);
@@ -199,6 +221,15 @@ export async function addCategory(data: Omit<Category, "id">): Promise<number> {
     [data.name, data.icon, data.color, data.type]
   );
   return result.lastInsertRowId;
+}
+
+export async function getTransactionCountByCategory(categoryId: number): Promise<number> {
+  const database = await getDatabase();
+  const result = await database.getFirstAsync<{ count: number }>(
+    "SELECT COUNT(*) as count FROM transactions WHERE category_id = ?",
+    [categoryId]
+  );
+  return result?.count ?? 0;
 }
 
 export async function deleteCategory(id: number): Promise<void> {

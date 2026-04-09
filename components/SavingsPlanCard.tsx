@@ -13,7 +13,8 @@ function fmt(n: number) {
 }
 
 function daysElapsed(startDate: string) {
-  const diff = Date.now() - new Date(startDate).getTime();
+  // Parse as local time (avoid UTC timezone offset causing -1 day)
+  const diff = Date.now() - new Date(startDate + "T00:00:00").getTime();
   return Math.max(0, Math.floor(diff / 86400000));
 }
 

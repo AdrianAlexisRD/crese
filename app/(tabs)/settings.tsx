@@ -5,6 +5,7 @@ import {
 } from "react-native";
 import { useAppStore } from "../../store/useAppStore";
 import { Category } from "../../types";
+import * as DB from "../../db/database";
 
 const ICONS = ["🍔","🚌","💊","🎮","👕","🏠","📚","💸","💼","💻","📈","💰","🛒","🎵","✈️","🏋️","🎁","📱","⚡","🌮","☕","🎓","🚗","💅"];
 const COLORS = ["#FF6B6B","#4ECDC4","#45B7D1","#96CEB4","#FFEAA7","#DDA0DD","#98D8C8","#F0A500","#2ECC71","#3498DB","#9B59B6","#E74C3C","#1ABC9C","#FE7F2D","#FF8C94","#A29BFE"];
@@ -26,8 +27,12 @@ export default function SettingsScreen() {
     setName(""); setIcon("💰"); setColor("#FE7F2D"); setType("expense");
   }
 
-  function confirmDelete(cat: Category) {
-    Alert.alert("Eliminar", `¿Eliminar "${cat.name}"?`, [
+  async function confirmDelete(cat: Category) {
+    const count = await DB.getTransactionCountByCategory(cat.id);
+    const msg = count > 0
+      ? `"${cat.name}" tiene ${count} transacción(es) asociada(s). Esas transacciones perderán su categoría. ¿Continuar?`
+      : `¿Eliminar la categoría "${cat.name}"?`;
+    Alert.alert("Eliminar categoría", msg, [
       { text: "Cancelar", style: "cancel" },
       { text: "Eliminar", style: "destructive", onPress: () => deleteCategory(cat.id) },
     ]);
